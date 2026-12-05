@@ -15,8 +15,8 @@ Stačí otevřít `index.html` v prohlížeči.
 - Každá úroveň potřebuje víc ovoce (6, 7, 8 … max 16). S úrovní roste rychlost i body (×1, ×1, ×2, ×2, ×3 …).
 - Ovoce stárne: čím déle leží, tím míň bodů (až na třetinu).
 - Od úrovně 2 se okrajem mapy projede na druhou stranu (zdi nezabíjí; láva na sopce ano).
-- Od úrovně 2 má hráč 3 životy ❤️❤️❤️ (v HUD): po nárazu se úroveň opakuje (skóre zůstává), po třetím nárazu konec hry.
-- Po prohře jde hrát rovnou od nejdál dosaženého světa (tlačítko „▶ Hrát od: …“, skóre od nuly). První úroveň nového světa nezrychluje.
+- Na každé úrovni (i na první) má hráč 3 životy ❤️❤️❤️ (v HUD): po nárazu se úroveň opakuje (skóre zůstává), při postupu do další úrovně se životy doplní na 3. Po třetím nárazu na jedné úrovni konec hry a skóre se uloží.
+- Po prohře jde hrát znovu stejnou úroveň (hlavní tlačítko „▶ Znovu úroveň X“, 3 nové životy, skóre od nuly), nebo „↺ Hrát od začátku“. V menu je totéž jako „▶ Hrát od úrovně X“. Kdo skončil na 1. úrovni, má dál tlačítko „▶ Hrát od: …“ s nejdál dosaženým světem. První úroveň nového světa nezrychluje.
 - Každé 2 úrovně nový svět. Všechny světy mají pevnou mapu (nic se neposouvá), 20×20, džungle 24×24:
   - 🌿 **Louka** (úr. 1–2): na 2. úrovni kameny
   - 🌴 **Džungle** (úr. 3–4): stromy a palmy na tmavé hlíně (jasně vidět, co je překážka), liány, řeka s lekníny zpomaluje (přes mosty ne), opice ze stromů hází kokosy (nikdy přímo před hlavu, 2,3 s varování, na zemi leží 5 s), z řeky vyskakují ryby 🐟 (+3, dají se sníst)
