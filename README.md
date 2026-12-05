@@ -34,6 +34,8 @@ Stačí otevřít `index.html` v prohlížeči.
 Kdo otevře odkaz, přihlásí se jménem (stejné jméno = stejný hráč na všech zařízeních). Každá hra (1 hráč, skóre > 0) se uloží do historie.
 V 🏆 Žebříčku všichni vidí TOP 10 (nejlepší výsledek každého hráče) pro každou obtížnost, seznam hráčů
 a po klepnutí na hráče jeho historii her.
+Po uložené hře se na konci hry ukáže pořadí hráče podle jeho rekordu, např. „🏅 Jsi 4. z 12 · na 3. místo chybí 12 bodů“
+(funkce `had_rank` v `supabase/databaze.sql`; ve starší databázi bez ní zůstane jen „Uloženo do historie“).
 Bez internetu se hry uloží později.
 
 1. Vytvoř bezplatný projekt na [supabase.com](https://supabase.com).
@@ -44,6 +46,7 @@ Bez internetu se hry uloží později.
 - Ovládání přejetím prstu kdekoli na obrazovce, volitelně šipky na obrazovce (⚙️ Nastavení).
 - Hra pro dva na jednom telefonu: hráč 1 levá půlka, hráč 2 pravá.
 - Přidej na plochu (iPhone: Sdílet → Přidat na plochu) – spustí se přes celou obrazovku a funguje i bez internetu.
+- Na malém displeji (políčko pod 22 px, tedy na telefonu) se jídlo kreslí až o 40 % větší a had má o něco tlustší tělo. Had má ve hře tmavý obrys, aby na trávě nesplýval. Mapy ani pravidla se tím nemění.
 - Při změně hry zvyš `VERSION` v `sw.js`, ať si telefony stáhnou novou verzi.
 
 ## Výsměch po prohře

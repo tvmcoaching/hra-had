@@ -133,13 +133,40 @@ language sql stable security definer set search_path = public as $$
   limit 50;
 $$;
 
+-- ---------------------------------------------------------------------
+-- Pořadí hráče v dané obtížnosti (podle nejlepšího výsledku, jako TOP 10).
+-- Vrací: pořadí, počet hráčů v žebříčku, hráčův rekord, nejbližší vyšší
+-- skóre a místo, které k němu patří (null = hráč je první). Jen čte.
+-- ---------------------------------------------------------------------
+create or replace function public.had_rank(p_player bigint, p_diff text default 'normal')
+returns table (place int, total int, best int, next_score int, next_place int)
+language sql stable security definer set search_path = public as $$
+  with b as (
+    select g.player_id, max(g.score) as s
+    from public.games g
+    where g.diff = p_diff and g.score > 0
+    group by g.player_id
+  ),
+  me as (select b.s from b where b.player_id = p_player),
+  nx as (select min(b.s) as s from b, me where b.s > me.s)
+  select
+    (select count(*) from b where b.s > me.s)::int + 1,
+    (select count(*) from b)::int,
+    me.s::int,
+    nx.s::int,
+    case when nx.s is null then null else (select count(*) from b where b.s > nx.s)::int + 1 end
+  from me, nx;
+$$;
+
 revoke all on function public.had_login(text)            from public;
 revoke all on function public.had_save(uuid, int, int, text)    from public;
 revoke all on function public.had_top(text)                     from public;
 revoke all on function public.had_players()                     from public;
 revoke all on function public.had_history(bigint)               from public;
+revoke all on function public.had_rank(bigint, text)            from public;
 grant execute on function public.had_login(text)          to anon, authenticated;
 grant execute on function public.had_save(uuid, int, int, text) to anon, authenticated;
 grant execute on function public.had_top(text)                  to anon, authenticated;
 grant execute on function public.had_players()                  to anon, authenticated;
 grant execute on function public.had_history(bigint)            to anon, authenticated;
+grant execute on function public.had_rank(bigint, text)         to anon, authenticated;

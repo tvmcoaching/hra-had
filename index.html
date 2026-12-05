@@ -2531,6 +2531,10 @@
   }
 
   const cell = () => canvas.width / VIEW;
+  // telefon: políčko má jen 14–17 px – jídlo a had se kreslí o něco větší, ať jsou vidět (na počítači beze změny)
+  const cssCell = () => Math.max(1, (lastBW - 6) / VIEW);
+  const foodBig = () => Math.max(1, Math.min(1.4, 22 / cssCell()));
+  const snakeBig = () => Math.max(1, Math.min(1.12, 22 / cssCell()));
   const center = s => ({ x: (s.x + 0.5) * cell(), y: (s.y + 0.5) * cell() });
   const at = (list, x, y) => list.some(s => s.x === x && s.y === y);
 
@@ -3194,7 +3198,7 @@
     const T = Math.max(0.01, nn - tailStart);
     const bulges = p.bulges || [];
     const W = i => {
-      const base = c * 0.8 * breathe;
+      const base = c * 0.8 * breathe * (o.thick || 1);
       let w = base;
       if (i < 0.35) w = base * 1.2;
       else if (i < 0.95) w = base * (1.2 - 0.38 * smooth((i - 0.35) / 0.6));
@@ -3241,6 +3245,8 @@
         g.fillStyle = headCol; g.fill(path);
         g.restore();
       }
+      // tmavý obrys: zelený had na trávě nesplývá s podkladem
+      if (o.outline) { g.strokeStyle = 'rgba(8,24,14,0.62)'; g.lineWidth = c * o.outline; g.stroke(path); }
 
       g.save();
       g.clip(path);
@@ -3752,7 +3758,7 @@
 
     renderSnake(ctx, c, pts, p, now, {
       mood, look, mouth, alpha, glowColor, leader, magnet: p.alive && isMagnet(p), sniff: td <= 4,
-      blink: now > p.blinkAt,
+      blink: now > p.blinkAt, thick: snakeBig(), outline: 0.17,
       filter: deathK > 0 ? `grayscale(${deathK}) brightness(${1 + deathK * 0.9})` : '',
     });
   }
@@ -4118,17 +4124,17 @@
       if (!FRUITY.includes(f.type)) continue;
       const v = foodValue(f), full = FOOD[f.type].pts * lvlMult();
       if (full <= 1 && v >= full) continue;
-      const pos = foodPos(f, now), fresh = v / full;
-      const x = pos.x + c * 0.42, y = pos.y - c * 0.45;
-      ctx.font = `700 ${c * 0.36}px ${FONT}`;
-      ctx.lineWidth = c * 0.1; ctx.strokeStyle = 'rgba(0,0,0,0.7)'; ctx.strokeText('+' + v, x, y);
+      const pos = foodPos(f, now), fresh = v / full, S = foodBig();
+      const x = pos.x + c * 0.42 * S, y = pos.y - c * 0.45 * S;
+      ctx.font = `700 ${c * 0.36 * S}px ${FONT}`;
+      ctx.lineWidth = c * 0.1 * S; ctx.strokeStyle = 'rgba(0,0,0,0.7)'; ctx.strokeText('+' + v, x, y);
       ctx.fillStyle = fresh > 0.75 ? '#fde047' : fresh > 0.5 ? '#fdba74' : '#cbd5e1';
       ctx.fillText('+' + v, x, y);
     }
   }
 
   function drawFood(f, c, now) {
-    const def = FOOD[f.type];
+    const def = FOOD[f.type], S = foodBig();
     const { x, y } = foodPos(f, now);
     const left = f.expires - time;
     if (left < 2 && Math.floor(now / 110) % 2 === 0) return;
@@ -4139,26 +4145,26 @@
     if (f.dur && f.movedAt) bob -= Math.sin(clamp01((now - f.movedAt) / f.dur) * Math.PI) * c * 1.1;   // ryba vyskočí z vody
     if (f.type === 'gem' && Math.random() < 0.06) particles.push({ x: x + (Math.random() - .5) * c * 0.9, y: y + (Math.random() - .5) * c * 0.9, vx: 0, vy: -c * 0.6, life: 0.9, decay: 1.4, r: c * 0.07, color: '#ffffff' });
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
-    ctx.beginPath(); ctx.ellipse(x, y + c * 0.4, c * 0.3 * popScale, c * 0.1 * popScale, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x, y + c * 0.4 * S, c * 0.3 * S * popScale, c * 0.1 * S * popScale, 0, 0, TAU); ctx.fill();
     const pulse = f.type === 'bomb' ? 0.6 + Math.sin(now / (left < 4 ? 60 : 160)) * 0.4 : 0.8 + Math.sin(now / 200) * 0.2;
-    const g = ctx.createRadialGradient(x, y + bob, 0, x, y + bob, c * 0.95);
+    const g = ctx.createRadialGradient(x, y + bob, 0, x, y + bob, c * 0.95 * S);
     g.addColorStop(0, '#ffffffcc'); g.addColorStop(0.45, def.glow + 'aa'); g.addColorStop(1, def.glow + '00');
     ctx.globalAlpha = pulse;
-    ctx.fillStyle = g; circle(ctx, x, y + bob, c * 0.95); ctx.fill();
+    ctx.fillStyle = g; circle(ctx, x, y + bob, c * 0.95 * S); ctx.fill();
     ctx.globalAlpha = 1;
     ctx.save();
     ctx.translate(x, y + bob - c * 0.02);
     if (f.type === 'fish') ctx.rotate(Math.sin(now / 85 + f.phase) * 0.45);   // ryba se plácá
     else if (f.type !== 'mouse') ctx.rotate(Math.sin(now / 400 + f.phase) * 0.15);
     ctx.scale(popScale * (f.type === 'mouse' || f.type === 'fish' ? -f.face : 1), popScale);
-    foodIcon(ctx, f.emoji, 0, c * 0.02, c * 1.08);
+    foodIcon(ctx, f.emoji, 0, c * 0.02, c * 1.08 * S);
     ctx.restore();
     if (f.type === 'mouse' && players.some(p => p.alive && Math.abs(p.body[0].x - f.x) + Math.abs(p.body[0].y - f.y) <= 3))
-      emoji(ctx, '❗', x + c * 0.3, y - c * 0.55 + bob, c * 0.4);
+      emoji(ctx, '❗', x + c * 0.3 * S, y - c * 0.55 * S + bob, c * 0.4 * S);
     if (f.expires !== Infinity && def.life) {
       ctx.strokeStyle = def.glow; ctx.lineWidth = c * 0.07; ctx.lineCap = 'round';
       ctx.globalAlpha = 0.8;
-      ctx.beginPath(); ctx.arc(x, y, c * 0.6, -Math.PI / 2, -Math.PI / 2 + TAU * Math.max(0, left / f.life)); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, c * 0.6 * S, -Math.PI / 2, -Math.PI / 2 + TAU * Math.max(0, left / f.life)); ctx.stroke();
       ctx.globalAlpha = 1;
     }
     if (f.type === 'bomb' && Math.random() < 0.3)
@@ -4681,9 +4687,28 @@
     try {
       await flushQueue();
       if (phase === 'over') saveEl.textContent = '✓ Uloženo do historie – podívej se do 🏆 Žebříčku';
+      showRank(d);
     } catch (e) {
       if (phase === 'over') { saveEl.textContent = '⚠️ Bez internetu – uložím to příště.'; saveEl.classList.add('warn'); }
     }
+  }
+  // pořadí hráče po uložené hře (podle jeho rekordu v dané obtížnosti, stejně jako TOP 10)
+  const bodu = n => n === 1 ? '1 bod' : n >= 2 && n <= 4 ? n + ' body' : n + ' bodů';
+  function rankText(r) {
+    if (r.place === 1) return r.total > 1 ? `🥇 Jsi první z ${r.total} hráčů!` : '🥇 Jsi první v žebříčku!';
+    const medal = r.place === 2 ? '🥈' : r.place === 3 ? '🥉' : '🏅';
+    const gap = r.next_score != null && r.next_place ? ` · na ${r.next_place}. místo chybí ${bodu(Math.max(1, r.next_score - r.best))}` : '';
+    return `${medal} Jsi ${r.place}. z ${r.total}${gap}`;
+  }
+  async function showRank(d) {
+    if (!lbReady || !acct.pid) return;
+    try {
+      const rows = await rpc('had_rank', { p_player: acct.pid, p_diff: d });
+      const r = rows && rows[0];
+      if (!r || !r.place || !r.total || phase !== 'over' || d !== diff) return;
+      saveEl.classList.remove('warn');
+      saveEl.textContent = rankText(r);
+    } catch (e) { /* starší databáze bez funkce had_rank nebo výpadek: zůstane „Uloženo“ */ }
   }
   function clearSaveStatus() { saveEl.textContent = ''; }
   window.addEventListener('online', () => flushQueue().catch(() => {}));
