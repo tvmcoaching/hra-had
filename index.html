@@ -814,8 +814,8 @@
   // ===== Online žebříček (Supabase) =====
   // Sem patří JEN veřejný klíč (Publishable key „sb_publishable_…“ nebo starší „anon“).
   // Tajný klíč (Secret key „sb_secret_…“ / „service_role“) sem NIKDY nepatří!
-  const SUPABASE_URL = '';   // např. 'https://abcdefghijkl.supabase.co'
-  const SUPABASE_KEY = '';   // např. 'sb_publishable_…'
+  const SUPABASE_URL = 'https://qdhjvhdrfayvodiypzcg.supabase.co';   // např. 'https://abcdefghijkl.supabase.co'
+  const SUPABASE_KEY = 'sb_publishable_7aH7QSkynxYViTbWKNLAAg_HH9HHYYh';   // např. 'sb_publishable_…'
 
   const $ = id => document.getElementById(id);
   const canvas = $('c'), ctx = canvas.getContext('2d');
@@ -4617,6 +4617,7 @@
     for (const d of Object.keys(DIFFS)) store.set('had-best-' + d, 0);
     store.set('had-lvl-easy', 0); store.set('had-lvl-normal', 0); store.set('had-lvl-hard', 0);
     store.set('had-last-easy', 0); store.set('had-last-normal', 0); store.set('had-last-hard', 0);
+    updateCont();
     best = 0; updateHud(true);
     store.set('had-queue', '[]');
     saveEl.textContent = '';
