@@ -110,8 +110,8 @@ var PODRAZ_DATA = {
         '########################################'
       ],
       objects: [
-        // tři koule; poslední se nahoře zastaví, počká, až ji Franta přeskočí, a rozjede se zpátky za ním
-        { id: 'koule', type: 'spawner', x: 39, y: 2, every: 70, delay: 0, max: 3, pattern: [{ r: 14, vx: -1.2 }, { r: 14, vx: -1.2 }, { r: 18, vx: -1.2, stopX: 31, wait: 10, back: 1.3, backPass: true }] },
+        // tři koule; poslední se nahoře zastaví, chvíli počká a odvalí se zpátky pryč (cesta se vždycky uvolní)
+        { id: 'koule', type: 'spawner', x: 39, y: 2, every: 70, delay: 0, max: 3, pattern: [{ r: 14, vx: -1.2 }, { r: 14, vx: -1.2 }, { r: 18, vx: -1.2, stopX: 31, wait: 50, back: 1.3 }] },
         // bodce schované ve schodu v půlce kopce
         { id: 'bodce', type: 'spikes', x: 18, y: 8, w: 1, h: 1 }
       ],

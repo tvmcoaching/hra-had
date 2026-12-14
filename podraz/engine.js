@@ -326,6 +326,7 @@ var PodrazEngine = (function () {
           if (o.backPass && o.passT == null) o.passT = w.t;
           if (!o.backPass || w.t - o.passT >= 12) { o.vx = o.back; o.climb = true; o.backed = true; ev(w, 'sfx', { name: 'boing' }); }
         }
+        if (o.backed && o.x + o.r >= w.W * T - 1) { o.gone = true; continue; }   // odjela zpátky pryč z levelu
         var b = { x: o.x - o.r, y: o.y - o.r, w: o.r * 2, h: o.r * 2 };
         if (moveX(w, b, o.vx, o)) {
           if (o.climb) { if (o.onG) o.vy = -4.6; }   // vyskočí na schod a jede dál
