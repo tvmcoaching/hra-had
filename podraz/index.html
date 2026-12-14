@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#5c2a12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="PODRAZ – krátká skákačka, která tě nemá ráda.">
+<title>PODRAZ – hra, která tě nemá ráda</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <button id="bPause" class="hb" aria-label="Pauza">❚❚</button>
+    <button id="bRestart" class="hb" aria-label="Znovu">↻</button>
+    <div id="prog" aria-label="Postup ve světě"></div>
+    <div id="deaths" aria-label="Počet smrtí">☠ 0</div>
+  </div>
+
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="banner"></div>
+    <button id="bSkip" hidden title="Přeskočit (nikomu to neřeknu)">Přeskočit ⏭</button>
+    <div id="swap" hidden aria-hidden="true">◀ ⇄ ▶</div>
+    <div id="say" hidden></div>
+    <div id="popup" hidden>
+      <div class="popHead"><span>Zprávy</span><span class="popX">✕</span></div>
+      <div id="popText">Máš 1 novou zprávu</div>
+      <div class="popBtn">Otevřít</div>
+    </div>
+    <div id="recBox" hidden>
+      <div>Záznam řešení (zkopíruj do levels.js):</div>
+      <textarea id="recText" readonly></textarea>
+      <button id="recOk">Pokračovat</button>
+    </div>
+  </div>
+
+  <div id="pad">
+    <div class="side">
+      <button class="pb" data-k="l" aria-label="Doleva">◀</button>
+      <button class="pb" data-k="r" aria-label="Doprava">▶</button>
+    </div>
+    <div class="side">
+      <button class="pb jump" data-k="j" aria-label="Skok">SKOK</button>
+    </div>
+  </div>
+</div>
+
+<div id="menu" class="screen">
+  <canvas id="menuFranta" width="120" height="150"></canvas>
+  <h1>PODRAZ</h1>
+  <p class="sub">hra, která tě nemá ráda</p>
+  <button id="mPlay" class="big">Hrát</button>
+  <button id="mLevels">Výběr levelů</button>
+  <button id="mSound">Zvuk: zap</button>
+  <button id="mFull">Celá obrazovka</button>
+  <p class="hint" id="mHint">Dovedeš Frantu ke dveřím. Level tě při tom podrazí.<br>Umřeš, zasměješ se, jedeš znovu.</p>
+  <p class="hint keys">Počítač: šipky nebo A/D, skok mezerník/W/↑, R znovu, P pauza</p>
+</div>
+
+<div id="levels" class="screen">
+  <h2>Výběr levelů</h2>
+  <div id="grid"></div>
+  <button id="lBack">Zpět</button>
+</div>
+
+<div id="pause" class="screen">
+  <h2>Pauza</h2>
+  <button id="pResume" class="big">Pokračovat</button>
+  <button id="pRestart">Znovu tenhle level</button>
+  <button id="pLevels">Výběr levelů</button>
+  <button id="pSound">Zvuk: zap</button>
+  <button id="pFull">Celá obrazovka</button>
+  <button id="pMenu">Hlavní menu</button>
+</div>
+
+<div id="end" class="screen">
+  <div class="diploma">
+    <h2 id="endTitle">Diplom</h2>
+    <div id="endBody"></div>
+  </div>
+  <button id="eShare" class="big">Sdílet výsledek</button>
+  <div id="shareMsg"></div>
+  <button id="eMenu">Hlavní menu</button>
+</div>
+
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script src="texts.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
